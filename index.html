@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naia Laso</title>
+<link rel="icon" type="image/png" href="image.png">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== COLORES (cambia aquí) ===== */
+:root{--verde:#00793a;--rojo:#d52b1e;--blanco:#fff;--tinta:#10231a;--crema-verde:#eaf5ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blanco);color:var(--tinta);font:400 1.05rem/1.65 'Work Sans',sans-serif}
+h1,h2,h3{font-family:'Unbounded',sans-serif;line-height:1.15}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:.3rem}
+.eus{color:var(--rojo);font-weight:600;margin-bottom:2rem}
+section{padding:5rem max(1.25rem,calc((100% - 1040px)/2))}
+img{width:100%;height:100%;object-fit:cover;display:block}
+
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1rem 1.5rem;background:var(--verde)}
+header a{color:var(--blanco);text-decoration:none;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:1.2rem}
+
+/* ===== PORTADA con olas del Cantábrico ===== */
+.portada{background:var(--verde);color:var(--blanco);text-align:center;padding-bottom:2rem}
+.portada h1{font-size:clamp(2.8rem,12vw,8rem);font-weight:800}
+.marco{width:min(100%,760px);aspect-ratio:16/9;margin:2rem auto 0;border:8px solid var(--blanco);background:var(--rojo);border-radius:999px;overflow:hidden}
+.ola{display:block;width:100%;height:70px;background:var(--verde)}
+
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem}
+.datos div{border-top:6px solid var(--verde);padding-top:.8rem}
+.datos div:nth-child(even){border-color:var(--rojo)}
+.datos b{display:block;font:800 1.4rem 'Unbounded',sans-serif}
+
+/* ===== RESULTADOS con filtro ===== */
+.verde-claro{background:var(--crema-verde)}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+button{font:600 1rem 'Work Sans',sans-serif;cursor:pointer}
+.filtros button{padding:.5rem 1.2rem;border:2px solid var(--verde);background:var(--blanco);color:var(--verde);border-radius:99px}
+.filtros button.activo{background:var(--verde);color:var(--blanco)}
+.fila{display:grid;grid-template-columns:4rem 1fr auto;gap:1rem;padding:1rem 0;border-bottom:1px solid #00793a55}
+.fila b{color:var(--rojo)}
+
+/* ===== TARJETAS que se giran ===== */
+.tarjetas,.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.tarjeta{min-height:190px;padding:1.5rem;border:0;border-radius:20px;background:var(--rojo);color:var(--blanco);font-size:1.1rem}
+.tarjeta.girada{background:var(--verde)}
+
+.galeria div{aspect-ratio:4/5;background:var(--crema-verde);border-radius:20px;overflow:hidden}
+.galeria div:nth-child(even){transform:translateY(1.5rem)}
+.vacia img{display:none}
+.vacia::after{content:attr(data-nombre);display:grid;place-items:center;height:100%;color:var(--tinta);background:var(--crema-verde)}
+
+.rojo{background:var(--rojo);color:var(--blanco)}
+.rojo .eus{color:var(--blanco)}
+footer{background:var(--tinta);color:var(--blanco);text-align:center;padding:2.5rem 1rem}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-bottom:3rem}
+video{width:100%;aspect-ratio:16/9;background:var(--tinta);border-radius:20px}
+#txoko h3{margin-bottom:1rem}
+blockquote{background:var(--blanco);color:var(--tinta);border-radius:20px 20px 20px 4px;padding:1.5rem}
+cite{display:block;margin-top:.8rem;color:var(--verde);font-weight:600;font-style:normal}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#kaixo">Naia Laso</a>
+  <nav>
+    <a href="#bermeo">Bermeo</a><a href="#resultados">Resultados</a><a href="#setup">Su equipo</a>
+    <a href="#curiosidades">Curiosidades</a><a href="#galeria">Galería</a><a href="#txoko">Txoko</a>
+  </nav>
+</header>
+
+<!-- PORTADA -->
+<section class="portada" id="kaixo">
+  <p>Kaixo! Ongi etorri</p>
+  <h1>Naia Laso</h1>
+  <p>Skater de Bermeo. Diploma olímpico en París con 15 años.</p>
+  <div class="marco" data-nombre="fotos-naia/portada.jpg"><img src="perfilnaia.avif" alt="Naia Laso"></div>
+</section>
+<svg class="ola" style="background:#fff" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#00793a" d="M0 0H1200V30Q1050 80 900 30T600 30T300 30T0 30Z"/>
+</svg>
+
+<!-- BERMEO -->
+<section id="bermeo">
+  <h2>De Bermeo al mundo</h2>
+  <p class="eus">Nire herria (mi pueblo)</p>
+  <p>Naia Laso Ponciano nació el 19 de noviembre de 2008 en Bermeo, villa marinera de Bizkaia. Empezó a patinar con siete años de la mano de su hermano, y del puerto saltó a los grandes parques del mundo en la modalidad de park.</p>
+  <div class="datos">
+    <div><b>7 años</b>cuando empezó</div>
+    <div><b>5 títulos</b>de campeona de España</div>
+    <div><b>Bronce</b>mundial en 2024</div>
+    <div><b>7.ª</b>en los Juegos de París</div>
+  </div>
+</section>
+
+<!-- RESULTADOS: se editan en el script del final -->
+<section class="verde-claro" id="resultados">
+  <h2>Resultados</h2>
+  <p class="eus">Lorpenak (logros)</p>
+  <div class="filtros" id="filtros"></div>
+  <div id="lista"></div>
+</section>
+
+<!-- SU EQUIPO -->
+<section id="setup">
+  <h2>Su equipo</h2>
+  <p class="eus">Babesleak (patrocinadores)</p>
+  <div class="datos">
+    <div><b>Santa Cruz</b>Skate</div>
+    <div><b>Independent</b>Ejes</div>
+    <div><b>Mob Grip</b>Lija</div>
+    <div><b>Bones</b>Ruedas y rodamientos</div>
+    <div><b>Adidas</b>Ropa y zapatillas</div>
+  </div>
+</section>
+
+<!-- CURIOSIDADES: pulsa para girar -->
+<section class="verde-claro" id="curiosidades">
+  <h2>Curiosidades</h2>
+  <p class="eus">Bazenekien? (¿Sabías que...?)</p>
+  <div class="tarjetas">
+    <button class="tarjeta" data-vuelta="Los de Yoda. Dice que no puede competir sin ellos.">¿Qué calcetines lleva para competir?</button>
+    <button class="tarjeta" data-vuelta="Un longboard de su hermano mayor, enorme para ella.">¿Con qué tabla empezó?</button>
+    <button class="tarjeta" data-vuelta="En Eleizalde Ikastola, en Bermeo.">¿Dónde estudiaba durante París 2024?</button>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <h2>Galería</h2>
+  <p class="eus">Argazkiak (fotos)</p>
+  <div class="galeria">
+    <div data-nombre="fotos-naia/1.jpg"><img src="naialasoskate.jpg" alt="Foto 1 de Naia"></div>
+    <div data-nombre="fotos-naia/2.jpg"><img src="naiacamp.jpeg" alt="Foto 2 de Naia"></div>
+    <div data-nombre="fotos-naia/3.jpg"><img src="laianasoelle.png" alt="Foto 3 de Naia"></div>
+    <div data-nombre="fotos-naia/4.jpg"><img src="naialasofoto1.jpg" alt="Foto 4 de Naia"></div>
+  </div>
+</section>
+
+<!-- TXOKO: vídeos y comentarios de fans -->
+<section class="rojo" id="txoko">
+  <h2>El txoko de los fans</h2>
+  <p class="eus">Bideoak eta mezuak (vídeos y mensajes)</p>
+
+  <!-- VÍDEOS: copia un <figure> para añadir otro -->
+  <div class="videos">
+    <figure><a href="https://youtu.be/efZJn4lCUW0?si=ZVx1JW0u8snIxZaO"><img src="portadanaiadanny.jpg" alt="portada"></a><figcaption>Entrevista a Naia Laso junto a Danny León (La Resistencia)</figcaption></figure>
+    <figure><a href="https://youtu.be/SVKtJMpVwGM?si=yiHPJLVhZZGYxwun"><img src="tmqdnaia.jpg" alt=""></a><figcaption>Naia Laso para Tenemos Mucho Que Decir</figcaption></figure>
+  </div>
+
+  <!-- COMENTARIOS: copia un <blockquote> por cada fan -->
+  <h3>Lo que dicen sus fans</h3>
+  <div class="tarjetas">
+    <blockquote><p>¡Qué locura de nivel, Naia! Orgullo total de verte patinar y representar a España</p><cite>Fan en Redes Sociales</cite></blockquote>
+    <blockquote><p>Caerse, levantarse y volver más fuerte: tu cabeza y tu constancia son de otro planeta. A por lo que venga</p><cite>Fan en Redes Sociales</cite></blockquote>
+    <blockquote><p>Gracias por demostrar que el skate también es comunidad y valentía. ¡Mucho ánimo en cada campeonato!</p><cite>Fan en Redes Sociales</cite></blockquote>
+  </div>
+</section>
+
+<footer>Eskerrik asko eta agur! (¡Gracias y adiós!)<br>Página creada para dar más visibilidad y honrar la extraordinaria figura de Naia Laso.</footer>
+
+<script>
+/* ===== AÑADE RESULTADOS AQUÍ: [año, competición, puesto] ===== */
+const resultados = [
+  [2026,'Campeonato de España Park, La Nucía','1.ª'],
+  [2025,'STU Pro Tour, Porto Alegre','1.ª'],
+  [2025,'STU Pro Tour, Varberg','3.ª'],
+  [2025,'World Cup Roma, Ostia','5.ª'],
+  [2024,'World Skateboarding Tour, Dubái','1.ª'],
+  [2024,'Juegos Olímpicos de París','7.ª'],
+  [2024,'World Skate Games, Italia','3.ª'],
+  [2023,'Mundial de Park, Roma','5.ª']
+];
+
+const lista = document.getElementById('lista');
+const filtros = document.getElementById('filtros');
+
+function pintar(anio){
+  lista.innerHTML = resultados
+    .filter(r => anio === 'Todos' || r[0] === anio)
+    .map(r => `<div class="fila"><span>${r[0]}</span><span>${r[1]}</span><b>${r[2]}</b></div>`)
+    .join('');
+  [...filtros.children].forEach(b => b.classList.toggle('activo', b.textContent === String(anio)));
+}
+
+['Todos', ...new Set(resultados.map(r => r[0]))].forEach(anio => {
+  const boton = document.createElement('button');
+  boton.textContent = anio;
+  boton.onclick = () => pintar(anio);
+  filtros.appendChild(boton);
+});
+pintar('Todos');
+
+document.querySelectorAll('.tarjeta').forEach(t => {
+  const frente = t.textContent;
+  t.onclick = () => {
+    const girada = t.classList.toggle('girada');
+    t.textContent = girada ? t.dataset.vuelta : frente;
+  };
+});
+
+document.querySelectorAll('img').forEach(img => {
+  const marcar = () => img.parentElement.classList.add('vacia');
+  img.addEventListener('error', marcar);
+  if (img.complete && !img.naturalWidth) marcar();
+});
+</script>
+</body>
+</html>
